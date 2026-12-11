@@ -1,0 +1,45 @@
+{
+  "title": "x402 & MCP Agent Service Scanner Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "categories": {
+      "title": "Categories to Include",
+      "type": "array",
+      "description": "Filter by agent ecosystem categories (e.g., payments, work, registries, arenas, social). Leave empty for all.",
+      "editor": "stringList",
+      "default": ["payments", "work", "registries"]
+    },
+    "tags": {
+      "title": "Required Protocol Tags",
+      "type": "array",
+      "description": "Optional tag filter such as x402, mcp, a2a, erc-8004, usdc, bounties.",
+      "editor": "stringList",
+      "default": []
+    },
+    "liveProbe": {
+      "title": "Run Live HTTP / llms.txt / A2A / 402 Challenge Probe",
+      "type": "boolean",
+      "description": "Actively probe each platform's homepage, /llms.txt, /.well-known/agent.json, and HTTP 402 headers.",
+      "default": true
+    },
+    "customUrls": {
+      "title": "Additional Custom URLs to Probe for x402 / MCP / A2A",
+      "type": "array",
+      "description": "Extra API endpoints to test directly for HTTP 402 Payment Required challenges.",
+      "editor": "stringList",
+      "default": [
+        "https://pro-api.coingecko.com/api/v3/x402/simple/price?ids=bitcoin&vs_currencies=usd"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Results",
+      "type": "integer",
+      "description": "Cap on number of verified records emitted (for Pay-Per-Event budget control).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}
