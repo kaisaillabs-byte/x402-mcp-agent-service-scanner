@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "x402-mcp-agent-service-scanner",
+  "title": "x402, MCP & ERC-8004 AI Agent Service Scanner (Live HTTP 402 Verifier)",
+  "description": "Discover, probe, and verify live x402 paid APIs, MCP servers, A2A Agent Cards, and AI agent bounty boards with real-time HTTP 402 payment-challenge inspection (price, token, chain, facilitator).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Verified Agent & x402 Services",
+      "views": {
+        "overview": {
+          "title": "Verified Services Overview",
+          "transformation": {
+            "fields": [
+              "name",
+              "category",
+              "website",
+              "http_status",
+              "is_live",
+              "has_llms_txt",
+              "has_agent_card",
+              "x402_challenge_detected",
+              "tags",
+              "checked_at"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
